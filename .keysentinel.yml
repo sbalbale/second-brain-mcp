@@ -1,0 +1,15 @@
+# KeySentinel config — https://github.com/Vishrut19/KeySentinel
+#
+# Allowlist entries are regexes tested against the matched value only (not the
+# whole line), so we allowlist exact values rather than a generic 40-hex rule,
+# which would also exempt real hex tokens.
+
+allowlist:
+  # Public commit SHAs of pinned GitHub Actions in .github/workflows/docker-publish.yml.
+  # The "AWS Secret Access Key" rule matches any 40-char [A-Za-z0-9/+=] string.
+  # When you bump a pinned action, add its new SHA here.
+  - "^881c63bd87e38389154debd8331404ce7ca8a3ab$" # sigstore/cosign-installer v4.1.4
+  - "^f95db51fddba0c2d1ec667646a06c2ce06100226$" # docker/setup-buildx-action v3.0.0
+  - "^343f7c4344506bcbf9b4de18042ae17996df046d$" # docker/login-action v3.0.0
+  - "^96383f45573cb7f253c731d3b3ab81c87ef81934$" # docker/metadata-action v5.0.0
+  - "^0565240e2d4ab88bba5387d719585280857ece09$" # docker/build-push-action v5.0.0
